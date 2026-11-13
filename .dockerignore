@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+.git
+.github
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+e2e
+*.md
+.vscode
+.idea

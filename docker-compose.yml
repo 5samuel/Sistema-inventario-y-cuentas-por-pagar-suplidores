@@ -1,0 +1,25 @@
+# ============================================================================
+# MotechicoFarms — Despliegue de la SPA en producción
+# Construye la imagen y sirve la app en el puerto 8080 (nginx).
+# Las variables VITE_ se inyectan en tiempo de BUILD (son públicas por diseño;
+# la seguridad real vive en RLS del backend, no en el bundle del cliente).
+# ============================================================================
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
+        VITE_APP_ENV: production
+    image: motechicofarms-web:latest
+    ports:
+      - '8080:8080'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://localhost:8080/']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
