@@ -1,6 +1,6 @@
 # MotechicoFarms — Estado final del proyecto
 
-Documento de cierre que consolida lo construido a lo largo de las 10 fases de desarrollo. Sirve como referencia para quien reciba, despliegue o continúe el sistema.
+Documento de cierre que consolida lo construido a lo largo de las 10 fases de desarrollo. 
 
 ## Resumen
 
